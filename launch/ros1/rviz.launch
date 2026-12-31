@@ -1,0 +1,21 @@
+<launch>
+    <!-- overridable arguments -->
+    <arg name="use_sim_time" default="false"/>
+    <arg name="robot_grip_type" default="empty"/>
+
+    <!-- global params: ROS1 robot_state_publisher and rviz read /robot_description and /use_sim_time -->
+    <param name="use_sim_time" value="$(arg use_sim_time)"/>
+    <group if="$(eval arg('robot_grip_type') == 'empty')">
+        <param name="robot_description"
+               command="xacro $(find hex_ros_urdf_archer_y6)/urdf/empty.urdf"/>
+    </group>
+    <group unless="$(eval arg('robot_grip_type') == 'empty')">
+        <param name="robot_description"
+               command="xacro $(find hex_ros_urdf_archer_y6)/urdf/gr100_full.urdf"/>
+    </group>
+
+    <!-- follow real /joint_states published by the robot node -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+    <node name="rviz" pkg="rviz" type="rviz"
+          args="-d $(find hex_ros_urdf_archer_y6)/config/ros1/rviz.rviz"/>
+</launch>

@@ -97,11 +97,6 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        link_7:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
       Name: RobotModel
       TF Prefix: ""
       Update Interval: 0

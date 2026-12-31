@@ -9,15 +9,21 @@ hex_ros_urdf_archer_y6/
 ├── CMakeLists.txt            # Auto-detect ROS version, install assets
 ├── package.xml               # Dual ROS1/ROS2 dependencies
 ├── config/
-│   ├── ros1/display.rviz     # RViz1 configuration
-│   └── ros2/display.rviz     # RViz2 configuration
+│   ├── ros1/
+│   │   ├── display.rviz      # RViz1 configuration for the display launches
+│   │   └── rviz.rviz         # RViz1 configuration for rviz.launch
+│   └── ros2/
+│       ├── display.rviz      # RViz2 configuration for the display launches
+│       └── rviz.rviz         # RViz2 configuration for rviz.launch.py
 ├── launch/
 │   ├── ros1/
 │   │   ├── display_empty.launch  # Visualize arm-only robot in RViz
-│   │   └── display_gr100.launch  # Visualize arm+gripper robot in RViz
+│   │   ├── display_gr100.launch  # Visualize arm+gripper robot in RViz
+│   │   └── rviz.launch           # Model display for robot nodes (rviz:=true)
 │   └── ros2/
 │       ├── display_empty.launch.py  # Visualize arm-only robot in RViz2
-│       └── display_gr100.launch.py  # Visualize arm+gripper robot in RViz2
+│       ├── display_gr100.launch.py  # Visualize arm+gripper robot in RViz2
+│       └── rviz.launch.py           # Model display for robot nodes (rviz:=true)
 ├── meshes/                   # STL mesh assets
 ├── urdf/
 │   ├── empty.urdf            # 6-DOF arm (no gripper)
@@ -64,18 +70,18 @@ Joint axes alternate between Z and Y axes, providing 6 degrees of freedom suitab
 
 ### gr100_full.urdf — Arm + Actuated GR100 Gripper
 
-Extends the 6-DOF arm with a fully actuated GR100 2-DOF parallel gripper attached to link_5 (instead of link_6):
+Extends the 6-DOF arm with a fully actuated GR100 2-DOF parallel gripper mounted on link_5 through joint_6 (the flange link_6 becomes the gripper base):
 
 | Link | Type | Description |
 |------|------|-------------|
 | base_link | fixed | Base plate |
 | link_1 ~ link_5 | actuated | Serial chain links driven by revolute joints |
-| grip_base_link | actuated | Gripper base (driven by joint_6, Z axis) |
-| grip_link_1 | actuated | Left gripper finger (driven by gr100_joint_1, X axis) |
-| grip_link_2 | actuated | Right gripper finger (mimics gr100_joint_1 with multiplier 1) |
+| link_6 | actuated | Gripper base (driven by joint_6, Z axis) |
+| grip_link_1 | actuated | Left gripper finger (driven by grip_joint_1, -X axis) |
+| grip_link_2 | actuated | Right gripper finger (mimics grip_joint_1 with multiplier 1, +X axis) |
 
-Gripper joints: `gr100_joint_1` is a revolute joint (0 ~ 0.6 rad), `gr100_joint_2` is a mimic joint that mirrors `gr100_joint_1`.
+Gripper joints: `grip_joint_1` is a revolute joint around the -X axis (0 ~ 0.6 rad) and `grip_joint_2` is a mimic joint that mirrors it around the +X axis.
 
 ### gr100_comp.urdf — Arm + Simplified GR100 Gripper
 
-Same link structure as `gr100_full.urdf`, but the gripper finger joints (`gr100_joint_1`, `gr100_joint_2`) are of type `fixed`, making the gripper rigid. Useful for simplified simulations where gripper dynamics are not needed.
+Same link structure as `gr100_full.urdf`, but the gripper finger joints (`grip_joint_1`, `grip_joint_2`) are of type `fixed`, making the gripper rigid. Useful for simplified simulations where gripper dynamics are not needed.
